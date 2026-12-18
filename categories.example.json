@@ -1,0 +1,8 @@
+{
+  "Family": ["MY SISTER NAME"],
+  "Tuition & fees": ["UNIVERSITY BURSARY"],
+  "Food": ["CANTEEN", "BAKERY"],
+  "Cash (POS)": ["POS Transfer"],
+  "Games & digital": ["GAMESTORE"],
+  "_default": "Other"
+}

@@ -1,0 +1,8 @@
+{
+  "method": "imap",
+  "email": "yourname@gmail.com",
+  "senders": ["opay", "paga"],
+  "since_days": 120,
+  "own_names": ["YOUR FIRST LAST NAME"],
+  "own_accounts": []
+}

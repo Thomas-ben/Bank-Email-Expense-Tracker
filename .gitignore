@@ -1,0 +1,15 @@
+# --- private: never commit these ---
+config.json
+categories.json
+tracker.db
+credentials.json
+token.json
+dashboard.html
+.env
+
+# --- generated / local ---
+demo.db
+demo_dashboard.html
+__pycache__/
+.venv/
+.vscode/

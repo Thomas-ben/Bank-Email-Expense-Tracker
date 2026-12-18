@@ -1,0 +1,5 @@
+# The IMAP version uses only Python built-ins, so there is nothing to install.
+# (The Google libraries below are only needed if you switch method to "gmail_api" in config.json.)
+# google-api-python-client
+# google-auth-httplib2
+# google-auth-oauthlib
