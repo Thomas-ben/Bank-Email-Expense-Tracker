@@ -6,6 +6,26 @@ into a personal income-and-expense tracker, with spending categories and an offl
 ![Dashboard built from fake demo data](docs/dashboard.png)
 *Screenshot uses generated demo data (`make_demo.py`), not real transactions.*
 
+## Mobile app (installable web app)
+
+The `docs/` folder is also a small **offline-first expense tracker you install on your phone**: add expenses and income by hand,
+see monthly totals and a category breakdown, and keep working with no internet.
+
+<img src="docs/app-screenshot.png" alt="Expense Tracker mobile app, sample data" width="280">
+
+- **Manual entry:** amount, category (add your own), date, note. Tap an entry to edit or delete it.
+- **Private by design:** your data is stored only in your phone's browser storage; nothing is sent anywhere.
+- **Exact money maths:** amounts are stored as whole kobo, so totals never show rounding errors.
+- **Backups:** save a JSON backup, restore it later (entries are merged, never duplicated), or export CSV for Excel.
+- **Works offline and installs like an app:** a service worker caches the app and a web-app manifest makes it installable.
+- **Light and dark mode**, large touch targets, labelled form fields.
+
+**Run it:** publish the `docs/` folder with GitHub Pages (Settings, Pages, Deploy from a branch, `main`, `/docs`), open the
+site on your phone, then use *Install app* (Android Chrome) or *Share, Add to Home Screen* (iPhone Safari).
+To try it locally: `python -m http.server 8000 --directory docs` and open `http://localhost:8000`.
+
+`docs/store.js` holds all data handling and `docs/app.js` the screens, so storage can later be replaced by a server API.
+
 ## What it does
 
 - Reads alert emails from Gmail over IMAP (read-only, no Google Cloud project or card needed).
@@ -74,9 +94,10 @@ python parsers.py        # parser + own-account tests (self-contained)
 python test_pipeline.py  # fake Gmail, database, categories, summaries
 python test_imap.py      # fake IMAP server: search, MIME decoding, dedupe
 python test_dashboard.py # HTML output, escaping of untrusted names
+python test_app_e2e.py   # optional: mobile app in a real headless browser (pip install playwright; playwright install chromium)
 ```
 
-All tests use invented names and amounts.
+All tests use invented names and amounts. The mobile app is covered by 45 browser checks (adding, editing, validation, backups, offline use, corrupt storage).
 
 ## Limitations
 

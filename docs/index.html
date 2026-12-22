@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expense Tracker</title>
+<meta name="description" content="Track your income and expenses. Works offline; your data stays on your phone.">
+<meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1513" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Expenses">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="padding:16px">This app needs JavaScript. Please enable it in your browser.</p></noscript>
+
+<div id="banner" class="banner" role="status" hidden></div>
+
+<header class="top">
+  <div class="top-row">
+    <button id="prev" class="icon-btn" type="button" aria-label="Previous month">&lsaquo;</button>
+    <h1 id="month-label" aria-live="polite">Month</h1>
+    <button id="next" class="icon-btn" type="button" aria-label="Next month">&rsaquo;</button>
+    <button id="menu-btn" class="icon-btn" type="button" aria-label="Menu" aria-haspopup="dialog">&#8943;</button>
+  </div>
+  <div class="tiles">
+    <div class="tile"><span class="tile-label">Income</span><strong id="t-income">&#8358;0.00</strong></div>
+    <div class="tile"><span class="tile-label">Spending</span><strong id="t-spend">&#8358;0.00</strong></div>
+    <div class="tile"><span class="tile-label">Balance</span><strong id="t-bal">&#8358;0.00</strong></div>
+  </div>
+  <p class="alltime">All time: <span id="t-all">&#8358;0.00</span></p>
+</header>
+
+<main>
+  <section id="breakdown-card" class="card" hidden>
+    <h2>Spending by category</h2>
+    <div id="breakdown"></div>
+  </section>
+  <section id="empty" class="empty" hidden>
+    <p><strong>Nothing here yet.</strong></p>
+    <p>Tap the <b>+</b> button to add your first expense or income.</p>
+  </section>
+  <section id="list" aria-label="Transactions"></section>
+</main>
+
+<button id="fab" class="fab" type="button" aria-label="Add transaction">+</button>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="tx-dialog" aria-labelledby="tx-title">
+  <form id="tx-form" novalidate>
+    <h2 id="tx-title">Add transaction</h2>
+    <div class="seg" role="radiogroup" aria-label="Type">
+      <input type="radio" name="type" id="type-expense" value="expense" checked><label for="type-expense">Expense</label>
+      <input type="radio" name="type" id="type-income" value="income"><label for="type-income">Income</label>
+    </div>
+    <label for="amount">Amount (&#8358;)</label>
+    <input id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="18">
+    <label for="category">Category</label>
+    <select id="category" name="category"></select>
+    <div id="new-cat-wrap" hidden>
+      <label for="new-cat">New category name</label>
+      <input id="new-cat" maxlength="30" autocomplete="off">
+    </div>
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date">
+    <label for="note">Note (optional)</label>
+    <input id="note" name="note" maxlength="120" autocomplete="off" placeholder="e.g. lunch, bus fare">
+    <p id="form-error" class="error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" id="delete-btn" class="danger" hidden>Delete</button>
+      <span class="spacer"></span>
+      <button type="button" id="cancel-btn">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="menu-dialog" aria-labelledby="menu-title">
+  <div class="menu">
+    <h2 id="menu-title">Menu</h2>
+    <button type="button" id="install-btn" hidden>Install app on this phone</button>
+    <button type="button" id="export-json">Save a backup (JSON)</button>
+    <button type="button" id="export-csv">Export for Excel (CSV)</button>
+    <button type="button" id="import-btn">Restore from a backup</button>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+    <details>
+      <summary>How to install</summary>
+      <p><b>Android (Chrome):</b> open the &#8942; menu, then <i>Install app</i> or <i>Add to Home screen</i>.</p>
+      <p><b>iPhone (Safari):</b> tap Share, then <i>Add to Home Screen</i>.</p>
+    </details>
+    <details>
+      <summary>Delete all data</summary>
+      <p>This removes every transaction from this phone. Save a backup first. Type <b>DELETE</b> to confirm.</p>
+      <label for="clear-confirm" class="sr-only">Type DELETE to confirm</label>
+      <input id="clear-confirm" autocomplete="off" placeholder="DELETE">
+      <button type="button" id="clear-btn" class="danger" disabled>Delete everything</button>
+    </details>
+    <p class="about">Your data is stored only on this device. Version <span id="version"></span>.</p>
+    <button type="button" id="menu-close" class="primary">Close</button>
+  </div>
+</dialog>
+
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
